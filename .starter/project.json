@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "initialized": true,
+  "name": "Vumbnail Skills",
+  "slug": "vumbnail-skills",
+  "description": "Agent skills for adding Vimeo and YouTube thumbnails with Vumbnail.",
+  "initialized_at": "2026-12-24",
+  "profiles": [
+    "own-work"
+  ],
+  "repository": {
+    "expected_visibility": "public",
+    "expected_default_branch": "main",
+    "required_ruleset": "Sam project baseline",
+    "ruleset_mode": "preferred"
+  }
+}
