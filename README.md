@@ -12,7 +12,7 @@ Then ask your agent to “Use Vumbnail to turn the video links on this page into
 
 [Read the skill](skills/vumbnail/SKILL.md) · [Skills CLI](https://skills.sh/docs) · [Vumbnail docs](https://vumbnail.com/docs/)
 
-The skill contains instructions only. It does not install a runtime dependency or register your domain. Web JPEGs work without a key. [Animated thumbnails](https://animated-beta.vumbnail.com/docs) require additional setup.
+The skill contains instructions only. It does not install a runtime dependency or register your domain. Web JPEGs work without a key. Animated thumbnails are in private beta. [Join waitlist](https://docs.google.com/forms/d/e/1FAIpQLSeFU6f19pAEJMI8yJYOzGIV8y8Sg5NvSnaM6tXz83VtvZeU7Q/viewform?usp=pp_url&entry.5778473=Animated+Thumbnails).
 
 ## Contributing
 

@@ -14,4 +14,4 @@ The own-work profile is active. Pushing main publishes the files on GitHub and m
 
 ## Handoff
 
-Initial release of the vumbnail skill. Confirm discovery with `npx skills add ThatGuySam/vumbnail-skills --list` and check the directory listing after publication.
+The gallery example validates two public URL formats, preserves a YouTube start time and shares one selected player across tiles. Email instructions cover private beta access, credentials and unlisted links. After publishing, compare the installed instructions with the repository and verify that the skills directory links to this skill.
