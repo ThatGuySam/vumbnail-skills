@@ -9,6 +9,10 @@ Developers install the public instructions in skills/vumbnail/SKILL.md with the 
 - Run the full local checks with `bash scripts/verify.sh`.
 - Check a staged commit with `bash scripts/verify-scope.sh local`. For a committed range use `BASE=$(git rev-parse HEAD^) bash scripts/verify-scope.sh ci`. Documents keep link, table, manifest and security-policy checks. Everything else, including any `SKILL.md`, runs full verification. The commit hook runs the scoped starter checks and a separate secret scan.
 
+## Examples
+
+`examples/` holds the code from vumbnail.com/docs, one folder per page and one per language. A script in the private website repository writes it, so change a sample there, not here.
+
 ## Publication
 
 The own-work profile is active. Pushing main publishes the files on GitHub and makes the skill available to installers. No website deploy runs. Use public examples only. Keep credentials, traffic data and private video IDs outside this repository.
