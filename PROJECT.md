@@ -11,7 +11,7 @@ Developers install the public instructions in skills/vumbnail/SKILL.md with the 
 
 ## Examples
 
-`examples/` holds the code from vumbnail.com/docs, one folder per page and one per language. A script in the private website repository writes it, so change a sample there, not here.
+The code from vumbnail.com/docs is in the [main Vumbnail repository](https://github.com/ThatGuySam/vumbnail/tree/main/examples). Link to it there. Do not copy it here.
 
 ## Publication
 
