@@ -7,6 +7,7 @@ Developers install the public instructions in skills/vumbnail/SKILL.md with the 
 - Run one test file with `bun test tests/git-policy.test.ts`.
 - Check changed files only with `git diff --check`.
 - Run the full local checks with `bash scripts/verify.sh`.
+- Check a staged commit with `bash scripts/verify-scope.sh local`. For a committed range use `BASE=$(git rev-parse HEAD^) bash scripts/verify-scope.sh ci`. Documents keep link, table, manifest and security-policy checks. Everything else, including any `SKILL.md`, runs full verification. The commit hook runs the scoped starter checks and a separate secret scan.
 
 ## Publication
 
