@@ -659,7 +659,8 @@ function verifyProfileManifests(report: Report): void {
   }
 }
 
-export function verifyRepository(): Report {
+// docsOnly skips the script and XML syntax checks. Everything else always runs.
+export function verifyRepository({ docsOnly = false } = {}): Report {
   const report = new Report()
   verifyRequiredPaths(report)
   verifyAgentInstructions(report)
@@ -669,9 +670,11 @@ export function verifyRepository(): Report {
   verifyMarkdownTables(report)
   verifyLocalMarkdownLinks(report)
   verifyWorkflowPins(report)
-  verifyShellSyntax(report)
-  verifyPythonSyntax(report)
-  verifyXmlFiles(report)
+  if (!docsOnly) {
+    verifyShellSyntax(report)
+    verifyPythonSyntax(report)
+    verifyXmlFiles(report)
+  }
   verifyIssueForms(report)
   const config = verifyProjectConfig(report)
   verifyBaselineManifest(report)
@@ -1103,8 +1106,8 @@ function verifyRemote(report: Report, repo: string, config: JsonObject): void {
   }
 }
 
-function commandVerify(): number {
-  const report = verifyRepository()
+function commandVerify(options: Map<string, string | boolean>): number {
+  const report = verifyRepository({ docsOnly: options.get("docs") === true })
   report.print()
   return report.errors.length ? 1 : 0
 }
@@ -1313,7 +1316,7 @@ function printUsage(): void {
   console.error(`usage: bun scripts/project-starter.ts <command> [arguments]
 
 commands:
-  verify
+  verify [--docs]
   doctor [--strict] [--remote] [--repo OWNER/REPO]
   init <plan|apply> --name NAME --description DESCRIPTION
   settings <plan|apply> [--repo OWNER/REPO] [--confirm OWNER/REPO]
@@ -1328,7 +1331,7 @@ export function main(args = Bun.argv.slice(2)): number {
   const action = parsed.positionals[0]
   switch (command) {
     case "verify":
-      return commandVerify()
+      return commandVerify(parsed.options)
     case "doctor":
       return commandDoctor(parsed.options)
     case "init":

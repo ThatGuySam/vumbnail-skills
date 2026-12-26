@@ -3,7 +3,7 @@
 set -euo pipefail
 
 bun scripts/project-starter.ts verify
-bun test tests/project-starter.test.ts tests/git-policy.test.ts
+bun test tests/project-starter.test.ts tests/git-policy.test.ts tests/verify-scope.test.ts
 
 resolved_tool=""
 resolve_tool() {
@@ -34,7 +34,7 @@ else
 fi
 
 if resolve_tool shellcheck; then
-  shell_scripts=(scripts/verify.sh scripts/hooks/gitleaks-staged scripts/hooks/git-policy scripts/hooks/install-git-policy)
+  shell_scripts=(scripts/verify.sh scripts/verify-scope.sh scripts/hooks/gitleaks-staged scripts/hooks/git-policy scripts/hooks/install-git-policy)
   shopt -s nullglob
   shell_scripts+=(profiles/*/files/scripts/*.sh)
   shopt -u nullglob

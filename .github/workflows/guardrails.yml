@@ -8,7 +8,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: guardrails-${{ github.workflow }}-${{ github.ref }}
+  # Each push gets its own group. A later docs-only push must not cancel the full
+  # checks of an earlier code push, because it would not run them again.
+  group: guardrails-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 permissions:
@@ -23,6 +25,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Bun
@@ -31,7 +34,10 @@ jobs:
           bun-version: 1.4.5
 
       - name: Verify repository contract
-        run: bash scripts/verify.sh
+        env:
+          # Empty on manual runs, which selects the full checks.
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash scripts/verify-scope.sh ci
 
   secrets:
     name: secrets

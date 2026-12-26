@@ -55,7 +55,7 @@ always_run = true
 id = "starter-verify"
 name = "starter repository verification"
 language = "system"
-entry = "bun scripts/project-starter.ts verify"
+entry = "bash scripts/verify-scope.sh staged"
 pass_filenames = false
 always_run = true
 
